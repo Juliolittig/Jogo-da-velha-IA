@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101218">
+  <meta name="description" content="Jogo da velha para duas pessoas jogarem juntas no mesmo dispositivo.">
+  <title>Jogo da Velha — Duelo Local</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Jogo da Velha, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>QUADRADO<span class="brand-dot">.</span></span>
+      </a>
+      <div class="local-tag"><span class="live-dot"></span> 2 JOGADORES · LOCAL</div>
+    </header>
+
+    <section class="game-layout" id="inicio" aria-label="Jogo da velha">
+      <div class="intro">
+        <p class="eyebrow"><span>01</span> O CLÁSSICO, CARA A CARA</p>
+        <h1>Quem leva<br>o <span>quadrado?</span></h1>
+        <p class="intro-copy">Uma mesa, dois jogadores e aquele desempate que vocês estavam precisando.</p>
+      </div>
+
+      <section class="game-card" aria-label="Partida">
+        <div class="players" aria-label="Placar da partida">
+          <article class="player-card player-x active" id="player-card-x">
+            <div class="player-topline"><span class="player-symbol">×</span><span class="player-label">JOGADOR 1</span></div>
+            <label class="sr-only" for="name-x">Nome do jogador 1</label>
+            <input id="name-x" class="player-name" value="Jogador 1" maxlength="16" autocomplete="off" spellcheck="false">
+            <div class="player-score"><span id="score-x">0</span><span class="score-caption">VITÓRIAS</span></div>
+          </article>
+          <div class="versus" aria-hidden="true">VS</div>
+          <article class="player-card player-o" id="player-card-o">
+            <div class="player-topline"><span class="player-symbol">○</span><span class="player-label">JOGADOR 2</span></div>
+            <label class="sr-only" for="name-o">Nome do jogador 2</label>
+            <input id="name-o" class="player-name" value="Jogador 2" maxlength="16" autocomplete="off" spellcheck="false">
+            <div class="player-score"><span id="score-o">0</span><span class="score-caption">VITÓRIAS</span></div>
+          </article>
+        </div>
+
+        <div class="round-bar">
+          <div class="turn-indicator"><span class="turn-icon" id="turn-icon">×</span><span id="status" aria-live="polite">Vez de Jogador 1</span></div>
+          <span class="round-number" id="round-number">RODADA 01</span>
+        </div>
+
+        <div class="audio-controls" aria-label="Controles de áudio">
+          <button class="audio-button" id="music-toggle" type="button" aria-pressed="false"><span aria-hidden="true">♫</span> Música desligada</button>
+          <button class="audio-button audio-on" id="sound-toggle" type="button" aria-pressed="true"><span aria-hidden="true">♪</span> Sons ligados</button>
+        </div>
+
+        <div class="board" role="grid" aria-label="Tabuleiro 3 por 3">
+          <button class="cell" role="gridcell" aria-label="Casa 1, vazia" data-index="0"></button>
+          <button class="cell" role="gridcell" aria-label="Casa 2, vazia" data-index="1"></button>
+          <button class="cell" role="gridcell" aria-label="Casa 3, vazia" data-index="2"></button>
+          <button class="cell" role="gridcell" aria-label="Casa 4, vazia" data-index="3"></button>
+          <button class="cell" role="gridcell" aria-label="Casa 5, vazia" data-index="4"></button>
+          <button class="cell" role="gridcell" aria-label="Casa 6, vazia" data-index="5"></button>
+          <button class="cell" role="gridcell" aria-label="Casa 7, vazia" data-index="6"></button>
+          <button class="cell" role="gridcell" aria-label="Casa 8, vazia" data-index="7"></button>
+          <button class="cell" role="gridcell" aria-label="Casa 9, vazia" data-index="8"></button>
+        </div>
+
+        <div class="game-actions">
+          <button class="button button-primary" id="new-round"><span aria-hidden="true">↻</span> Nova rodada</button>
+          <button class="button button-quiet" id="reset-game"><span aria-hidden="true">⟲</span> Zerar placar</button>
+        </div>
+        <p class="keyboard-hint"><span>TOQUE</span> em uma casa para jogar <i>·</i> <span>ESC</span> para nova rodada</p>
+      </section>
+    </section>
+
+    <footer class="footer"><span>FEITO PARA JOGAR JUNTO</span><span class="footer-stamp">✳</span><span>SEM WIFI. SÓ RIVALIDADE.</span></footer>
+  </main>
+</body>
+</html>
